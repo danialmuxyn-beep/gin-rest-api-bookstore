@@ -12,7 +12,6 @@ import (
 var books []models.Book
 var bookID = 1
 
-// GET /books (pagination + filter)
 func GetBooks(c *gin.Context) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	category := c.Query("category_id")
@@ -46,7 +45,6 @@ func GetBooks(c *gin.Context) {
 	c.JSON(http.StatusOK, filtered[start:end])
 }
 
-// POST /books
 func CreateBook(c *gin.Context) {
 	var book models.Book
 
@@ -67,7 +65,6 @@ func CreateBook(c *gin.Context) {
 	c.JSON(http.StatusCreated, book)
 }
 
-// GET /books/:id
 func GetBookByID(c *gin.Context) {
 	id, _ := strconv.Atoi(c.Param("id"))
 
@@ -81,7 +78,6 @@ func GetBookByID(c *gin.Context) {
 	c.JSON(http.StatusNotFound, gin.H{"error": "Not found"})
 }
 
-// PUT /books/:id
 func UpdateBook(c *gin.Context) {
 	id, _ := strconv.Atoi(c.Param("id"))
 
@@ -105,7 +101,6 @@ func UpdateBook(c *gin.Context) {
 	c.JSON(http.StatusNotFound, gin.H{"error": "Not found"})
 }
 
-// DELETE /books/:id
 func DeleteBook(c *gin.Context) {
 	id, _ := strconv.Atoi(c.Param("id"))
 
